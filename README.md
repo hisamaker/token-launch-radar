@@ -4,16 +4,14 @@
 [![rank](https://make.fun/badge/token-radar-01/hisamaker/token-launch-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 [![reward](https://make.fun/badge/token-radar-01/hisamaker/token-launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-A token launch radar: it reads a sealed DefiLlama snapshot of every protocol at or above
-$5M of TVL, works out which ones still record no token and are not a wrapped, staked,
-bridged or versioned product of one that trades, and ranks them by what their launch
-would be worth. The value model (radar-2, "Comps x Odds") is fitted on the snapshot's
-own live set on every run: a log-log comps regression of market cap on TVL with a
-per-category adjustment, the protocol's own 7-day growth, and empirical launch odds
-from its age and category cohorts. Every board row carries a farm plan with costs and
-times, and the dashboard shows the board, a detail view for each protocol, filters,
-the model's validation against the live set, and the already-trading protocols kept
-apart as the evidence.
+A token launch radar: it reads a sealed DefiLlama snapshot, accounts for every protocol
+in it exactly once (ranked pre-token, already live-token, or set aside as a product of a
+token that trades), and ranks the pre-token protocols by implied launch value. The model
+(radar-3) is evidence-first: a Huber size curve on clean priced comps times logistic
+token odds on clean peers, with every term kept only if held-out tests support it,
+bootstrap rank ranges and value bands, and farm plans costed as a wage after gas, carry
+and dilution. The dashboard recomputes its own integrity checks, shows the validation
+tables on the cover, and lets the reader change the farm scenario.
 
 ## Run it
 

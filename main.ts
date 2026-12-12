@@ -1,4 +1,4 @@
-// Token Launch Radar (model radar-2, Comps x Odds) — a make.fun token-radar-01 entry.
+// Token Launch Radar (model radar-3, evidence-first comps x peer odds) — a make.fun token-radar-01 entry.
 //
 // The program reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>),
 // fits the comps model in lib/model.ts on the snapshot's live set, scores every rankable
@@ -85,7 +85,7 @@ for (const name of shots) {
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAPS, dashboard: { max_files: 400, max_bytes: 4_194_304 } }));
 
 process.stdout.write(
-  `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside)\n` +
-    `token radar: comps fit on ${radar.fit.cohort_size} live protocols, slope ${radar.fit.slope}, median error x${Math.exp(radar.fit.median_abs_log_error).toFixed(2)} against x${Math.exp(radar.fit.flat_median_abs_log_error).toFixed(2)} for the flat rule\n` +
+  `token radar: ${snapshot.protocols.length} protocols accounted for, ${board.length} rows ranked (${radar.accounting.ranked_watchlist} watchlist, ${radar.accounting.ranked_off_list} off-list, ${radar.accounting.ranked_early} early), ${radar.accounting.live_token} live-token, ${radar.accounting.pre_token_set_aside} set aside\n` +
+    `token radar: value fit on ${radar.value_model.comps} clean comps, held-out median miss x${radar.value_model.cv_median_miss_x} against x${radar.value_model.flat_cv_median_miss_x} flat; odds on ${radar.odds_model.peers} peers, CV Brier ${radar.odds_model.cv_brier} AUC ${radar.odds_model.cv_auc}\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')} and ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );
