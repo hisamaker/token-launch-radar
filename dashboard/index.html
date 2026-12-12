@@ -3,47 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<title>Token Launch Radar — radar-4</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><span class="radar-dot" aria-hidden="true"></span>TOKEN LAUNCH RADAR</div>
-  <div class="snapshot" id="snapshot-line">loading the sealed snapshot…</div>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub" id="subtitle">Loading the sealed snapshot board…</p>
+  </div>
+  <div class="badge" id="model-badge">radar-4</div>
 </header>
 
-<main id="app">
-  <section class="formula" id="formula"></section>
-  <section class="kpis" id="kpis" aria-label="Headline evidence"></section>
+<section class="metrics" id="metrics" aria-label="Headline validation metrics"></section>
 
-  <section class="accounting-grid">
-    <article class="panel" id="accounting"></article>
-    <article class="panel never" id="never-ranked"></article>
-  </section>
+<section class="panel" id="accounting-panel">
+  <h2>Every protocol accounted for</h2>
+  <div id="accounting"></div>
+</section>
 
-  <section class="integrity" id="integrity" aria-label="Integrity checks recomputed in this page"></section>
+<section class="grid2">
+  <div class="panel">
+    <h2>Value model — every term held-out twice</h2>
+    <p class="note" id="value-note"></p>
+    <table class="mini" id="value-terms"></table>
+  </div>
+  <div class="panel">
+    <h2>Token odds — held-out Brier, AUC, calibration</h2>
+    <p class="note" id="odds-note"></p>
+    <table class="mini" id="odds-terms"></table>
+    <table class="mini" id="calibration"></table>
+  </div>
+</section>
 
-  <section class="evidence-grid" id="evidence">
-    <article class="panel" id="value-evidence"></article>
-    <article class="panel" id="odds-evidence"></article>
-    <article class="panel" id="range-evidence"></article>
-  </section>
+<section class="panel" id="scenario-panel">
+  <h2>Farm scenario — re-price it yourself</h2>
+  <div class="controls">
+    <label>Position $<input type="number" id="sc-position" step="1000" min="100"></label>
+    <label>Drop share %<input type="number" id="sc-drop" step="0.5" min="0.5" max="50"></label>
+    <label>Weeks<input type="number" id="sc-weeks" step="1" min="1" max="52"></label>
+    <label>Wage hurdle $/h<input type="number" id="sc-hurdle" step="5" min="0"></label>
+    <span id="scenario-counts" class="counts"></span>
+  </div>
+  <table class="mini" id="sensitivity"></table>
+</section>
 
-  <section class="never-farm" id="never-farm"></section>
+<section class="panel">
+  <h2>The board — pre-token protocols ranked by implied value</h2>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search name, category, chain…  ( / )" aria-label="Search">
+    <select id="tier" aria-label="Tier filter">
+      <option value="">All tiers</option>
+      <option value="watchlist">Watchlist</option>
+      <option value="off-list">Off-list (above floor)</option>
+      <option value="early">Early (below floor)</option>
+    </select>
+    <select id="verdict" aria-label="Verdict filter">
+      <option value="">All verdicts</option>
+      <option>FARM</option><option>MARGINAL</option><option>THIN</option><option>SKIP</option>
+    </select>
+    <span id="row-count" class="counts"></span>
+  </div>
+  <div class="tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th>Category</th>
+        <th data-sort="tvl_usd" class="num">TVL</th><th data-sort="age_days" class="num">Age</th>
+        <th data-sort="conditional_value_usd" class="num">Value if launched</th>
+        <th data-sort="launch_odds" class="num">Launch odds</th>
+        <th data-sort="implied_value_usd" class="num">Implied value</th>
+        <th>Rank range</th><th>Verdict</th><th data-sort="farm_net_per_hour_usd" class="num">Net $/h</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">Implied value = value if launched × launch odds. Odds are the fitted share of
+  standalone peers that already record a token — a peer record, not a dated forecast.
+  Arrow keys move, Enter opens detail, Esc returns.</p>
+</section>
 
-  <section class="controls" id="controls" aria-label="Board controls"></section>
+<section class="panel" id="detail" hidden>
+  <button id="detail-close" type="button">← Back to board (Esc)</button>
+  <div id="detail-body"></div>
+</section>
 
-  <section class="board-grid">
-    <article class="panel board-panel">
-      <div class="board-meta" id="board-meta"></div>
-      <div class="table-wrap"><table id="board"></table></div>
-    </article>
-    <aside class="panel detail" id="detail" aria-label="Protocol detail"></aside>
-  </section>
+<section class="panel">
+  <h2>Live-token comps the curve was fitted on</h2>
+  <table class="mini" id="live"></table>
+</section>
 
-  <section class="panel live" id="live"></section>
-  <footer id="method"></footer>
-</main>
+<footer class="panel integrity">
+  <h2>Integrity — recomputed in this page</h2>
+  <ul id="integrity"></ul>
+  <p class="note">A protocol that records no token on DefiLlama may still have one; the board
+  ranks the record, and every figure above re-derives from the sealed snapshot.</p>
+</footer>
 
 <script src="../data.js"></script>
 <script src="app.js"></script>
