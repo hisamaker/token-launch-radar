@@ -1,94 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="masthead">
-  <div class="masthead-in">
-    <div>
-      <h1>Token Launch Radar</h1>
-      <p class="tagline">Protocols that record no token yet, ranked by what their launch would be worth.</p>
-    </div>
-    <div class="stamp" id="stamp"></div>
-  </div>
+<header class="topbar">
+  <div class="brand"><span class="radar-dot" aria-hidden="true"></span>TOKEN LAUNCH RADAR</div>
+  <div class="snapshot" id="snapshot-line">loading the sealed snapshot…</div>
 </header>
 
-<main>
-  <section class="summary" id="summary"></section>
+<main id="app">
+  <section class="formula" id="formula"></section>
+  <section class="kpis" id="kpis" aria-label="Headline evidence"></section>
 
-  <section class="panel" id="board-panel">
-    <div class="panel-head">
-      <h2>The board</h2>
-      <span class="count" id="count"></span>
-    </div>
-    <div class="controls">
-      <label>Search <input type="search" id="q" placeholder="name or slug"></label>
-      <label>Category <select id="category"><option value="">All categories</option></select></label>
-      <label>Chain <select id="chain"><option value="">All chains</option></select></label>
-      <label>Sort <select id="sort">
-        <option value="rank">Implied value</option>
-        <option value="tvl">TVL</option>
-        <option value="growth">7d growth</option>
-        <option value="odds">Launch odds</option>
-        <option value="age">Age</option>
-      </select></label>
-      <label class="check"><input type="checkbox" id="watch"> Watchlist only</label>
-    </div>
-    <div class="table-wrap">
-      <table id="board">
-        <thead><tr>
-          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
-          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
-          <th class="num">Odds</th><th class="num">Implied value</th>
-        </tr></thead>
-        <tbody id="board-body"></tbody>
-      </table>
-    </div>
-    <p class="note">Implied value is this board's own claim: the expected value of a launch that may never
-    happen, from the snapshot's figures alone. A protocol records no token in DefiLlama's data; that is
-    not proof it has none. Click a row for the protocol's detail view and its farm plan.</p>
+  <section class="accounting-grid">
+    <article class="panel" id="accounting"></article>
+    <article class="panel never" id="never-ranked"></article>
   </section>
 
-  <section class="panel detail" id="detail" hidden>
-    <div class="panel-head">
-      <h2 id="detail-title"></h2>
-      <button type="button" id="detail-close">Close</button>
-    </div>
-    <div id="detail-body"></div>
+  <section class="integrity" id="integrity" aria-label="Integrity checks recomputed in this page"></section>
+
+  <section class="evidence-grid" id="evidence">
+    <article class="panel" id="value-evidence"></article>
+    <article class="panel" id="odds-evidence"></article>
+    <article class="panel" id="range-evidence"></article>
   </section>
 
-  <section class="panel" id="method">
-    <h2>How the value is derived</h2>
-    <div id="method-body"></div>
+  <section class="never-farm" id="never-farm"></section>
+
+  <section class="controls" id="controls" aria-label="Board controls"></section>
+
+  <section class="board-grid">
+    <article class="panel board-panel">
+      <div class="board-meta" id="board-meta"></div>
+      <div class="table-wrap"><table id="board"></table></div>
+    </article>
+    <aside class="panel detail" id="detail" aria-label="Protocol detail"></aside>
   </section>
 
-  <section class="panel" id="live-panel">
-    <div class="panel-head">
-      <h2>Already trading — kept apart</h2>
-      <span class="count">the evidence, not the board</span>
-    </div>
-    <div class="table-wrap">
-      <table id="live">
-        <thead><tr>
-          <th>Protocol</th><th>Category</th><th class="num">TVL</th>
-          <th class="num">Market cap</th><th class="num">Cap / TVL</th><th class="num">7d</th>
-        </tr></thead>
-        <tbody id="live-body"></tbody>
-      </table>
-    </div>
-    <p class="note">These protocols already record a token, so the market has priced them. The comps model
-    is fitted on this set; nothing here is ranked or given an implied value.</p>
-  </section>
+  <section class="panel live" id="live"></section>
+  <footer id="method"></footer>
 </main>
-
-<footer>
-  <p id="source-line"></p>
-  <p>An implied value is this entry's own claim, never make.fun's. Nothing here is investment advice.</p>
-</footer>
 
 <script src="../data.js"></script>
 <script src="app.js"></script>
