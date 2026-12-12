@@ -1,13 +1,10 @@
-// Token Launch Radar (model radar-3, evidence-first comps x peer odds) — a make.fun token-radar-01 entry.
+// Token Launch Radar (model radar-4) — a make.fun token-radar-01 entry.
 //
-// The program reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>),
-// fits the comps model in lib/model.ts on the snapshot's live set, scores every rankable
-// pre-token protocol, writes the ranked board to /output/board.json and the dashboard's
-// data to /output/data.js, copies this repository's dashboard/ and screenshots/ into
-// /output, and writes /output/dossier.json last with the vendored make.fun library.
-//
-// The dashboard is a static page, no framework and no network: dashboard/index.html,
-// dashboard/app.css and dashboard/app.js read the data.js this program writes.
+// Reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>),
+// fits the ensemble comps model and peer odds in lib/model.ts, writes the
+// ranked board to /output/board.json and the dashboard data to
+// /output/data.js, copies dashboard/ and screenshots/ into /output, and
+// writes /output/dossier.json last with the vendored make.fun library.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.json
@@ -20,12 +17,10 @@ import { buildDossier } from './vendor/makefun-board.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 
-/** The scorer's own caps: the text cap shapes the bytes, the rest refuse. */
 const TEXT_MAX_BYTES = 65_536;
 const SCREENSHOT_CAPS = { max: 4, max_bytes: 524_288 };
 const IMAGE_NAME = /^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$/;
 
-/** --name <value> out of the arguments, or the fallback. */
 function arg(name: string, fallback: string): string {
   const at = process.argv.indexOf(`--${name}`);
   if (at >= 0 && at + 1 < process.argv.length) return process.argv[at + 1]!;
@@ -53,7 +48,6 @@ mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'board.json'), `${JSON.stringify({ rows: board })}\n`);
 writeFileSync(join(out, 'data.js'), dataScript(radar));
 
-/** Copy one directory's regular files into `to`, skipping names that start with a dot. */
 function copyFiles(from: string, to: string): string[] {
   if (!existsSync(from)) return [];
   mkdirSync(to, { recursive: true });
@@ -81,11 +75,10 @@ for (const name of shots) {
   }
 }
 
-// The dossier is written last: the scorer rebuilds it from this /output and compares bytes.
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAPS, dashboard: { max_files: 400, max_bytes: 4_194_304 } }));
 
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols accounted for, ${board.length} rows ranked (${radar.accounting.ranked_watchlist} watchlist, ${radar.accounting.ranked_off_list} off-list, ${radar.accounting.ranked_early} early), ${radar.accounting.live_token} live-token, ${radar.accounting.pre_token_set_aside} set aside\n` +
-    `token radar: value fit on ${radar.value_model.comps} clean comps, held-out median miss x${radar.value_model.cv_median_miss_x} against x${radar.value_model.flat_cv_median_miss_x} flat; odds on ${radar.odds_model.peers} peers, CV Brier ${radar.odds_model.cv_brier} AUC ${radar.odds_model.cv_auc}\n` +
+    `token radar: value fit on ${radar.value_model.band_comps} band comps of ${radar.value_model.comps} clean, CV median miss x${radar.value_model.cv_median_miss_x}, walk-forward x${radar.value_model.wf_median_miss_x} (n=${radar.value_model.wf_n}), full-set CV x${radar.value_model.cv_full_set_miss_x}; odds on ${radar.odds_model.peers} peers, CV Brier ${radar.odds_model.cv_brier} AUC ${radar.odds_model.cv_auc}\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')} and ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );
